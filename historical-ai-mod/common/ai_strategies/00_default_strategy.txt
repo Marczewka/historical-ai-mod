@@ -4129,18 +4129,6 @@ ai_strategy_default = {
 			}
 		}
 
-		add = {
-			if = {
-				limit = {
-					OR = {
-						has_revolution = yes
-						is_revolutionary = yes
-					}
-				}
-				value = -10000
-			}
-		}
-
 		max = 0
 		min = -200
 	}
