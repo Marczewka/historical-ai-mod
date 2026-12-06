@@ -1,155 +1,11 @@
 ﻿REPLACE:has_je_conquest_reason = {
 	OR = {	
-		AND = {
-			has_journal_entry = je_acre_dispute
-			$TARGET$ = {
-				any_scope_state = {
-					state_region = s:STATE_ACRE
-				}
-			}
-		}
-
-		AND = {
-			has_journal_entry = je_expanding_paraguay
-			$TARGET$ = {
-				any_scope_state = {
-					OR = {
-						state_region = s:STATE_CORRIENTES
-						state_region = s:STATE_SANTA_FE
-						state_region = s:STATE_PARANA
-						state_region = s:STATE_RIO_GRANDE_DO_SUL
-					}
-				}
-			}
-		}
-
-		# Consolidate Italy
-		AND = {
-			c:ITA ?= this
-			$TARGET$ = {
-				OR = {
-					country_has_primary_culture = cu:north_italian
-					country_has_primary_culture = cu:south_italian
-				}
-				any_scope_state = { 
-					has_claim_by = root
-				}
-				NOT = {
-					has_variable = risorgimento_unifying_stance
-					country_rank < root.country_rank
-				}
-			}
-		}
-
-		# Consolidate Germany
-		AND = {
-			OR = {
-				c:GER ?= this
-				c:NGF ?= this
-				c:SGF ?= this
-			}
-			$TARGET$ = {
-				OR = {
-					country_has_primary_culture = cu:north_german
-					country_has_primary_culture = cu:south_german
-				}
-				any_scope_state = { 
-					has_claim_by = root
-				}
-			}
-		}
-
-		AND = {
-			c:MEX ?= this
-			$TARGET$ = {
-				NOT = {
-					c:UCA ?= this
-				}
-				any_scope_state = {
-					state_region = s:STATE_CHIAPAS
-				}
-			}
-		}
-
-		AND = {
-			c:GUA ?= this
-			$TARGET$ = {
-				c:ALT ?= this
-			}
-		}
-
-		AND = {
-			has_journal_entry = je_acw_war
-			$TARGET$ = {
-				c:CSA ?= this
-			}
-		}
-
-		AND = {
-			has_journal_entry = je_risorgimento
-			has_variable = risorgimento_unifying_stance
-			$TARGET$ = { 
-				NOR = {
-					country_has_primary_culture = cu:south_italian
-					country_has_primary_culture = cu:north_italian
-				}
-				any_scope_state = {
-					state_region = {
-						OR = {
-							is_homeland = cu:south_italian
-							is_homeland = cu:north_italian
-						}
-					}
-				}
-			}
-		}
-
-		AND = {
-			has_journal_entry = je_scramble_for_africa
-			$TARGET$ = {
-				is_in_geographic_region = geographic_region_africa
-				OR = {
-					any_scope_building = {
-						OR = {
-							is_building_type = building_gold_mine
-							is_building_type = building_gold_field
-						}
-					}
-					country_has_primary_culture = cu:boer
-				}
-				is_subject = no
-			}
-		}
-
-		AND = {
-			has_journal_entry = je_scramble_for_africa
-			$TARGET$ = { 
-				is_in_geographic_region = geographic_region_africa
-				is_country_type = unrecognized 
-				OR = {
-					is_subject = no
-					top_overlord ?= {
-						is_country_type = unrecognized
-					}
-				}
-			}
-		}
-	
-		AND = {
-			has_journal_entry = je_sick_man_syria
-			$TARGET$ = {
-				any_scope_state = {
-					OR = {
-						state_region = s:STATE_ALEPPO
-						state_region = s:STATE_SYRIA
-						state_region = s:STATE_LEBANON
-						state_region = s:STATE_PALESTINE
-						state_region = s:STATE_TRANSJORDAN
-						state_region = s:STATE_ADANA
-					}
-				}
-			}
-		}
+		# Better logic below
+		# AND = {
+		# 	has_journal_entry = je_sick_man_syria
+		# 	exists = c:EGY
+		# 	$TARGET$ = c:EGY
+		# }
 
 		AND = {
 			has_journal_entry = je_opium_wars
@@ -458,6 +314,165 @@
 				has_variable = rcw_separatist
 			}
 		}
+
+		AND = {
+			has_journal_entry = je_sick_man_syria
+			$TARGET$ = {
+				any_scope_state = {
+					OR = {
+						state_region = s:STATE_ALEPPO
+						state_region = s:STATE_SYRIA
+						state_region = s:STATE_LEBANON
+						state_region = s:STATE_PALESTINE
+						state_region = s:STATE_TRANSJORDAN
+						state_region = s:STATE_ADANA
+					}
+				}
+			}
+		}
+
+		AND = {
+			has_journal_entry = je_acre_dispute
+			$TARGET$ = {
+				any_scope_state = {
+					state_region = s:STATE_ACRE
+				}
+			}
+		}
+
+		AND = {
+			has_journal_entry = je_expanding_paraguay
+			$TARGET$ = {
+				any_scope_state = {
+					OR = {
+						state_region = s:STATE_CORRIENTES
+						state_region = s:STATE_SANTA_FE
+						state_region = s:STATE_PARANA
+						state_region = s:STATE_RIO_GRANDE_DO_SUL
+					}
+				}
+			}
+		}
+
+		# Consolidate Italy
+		AND = {
+			c:ITA ?= this
+			$TARGET$ = {
+				OR = {
+					country_has_primary_culture = cu:north_italian
+					country_has_primary_culture = cu:south_italian
+				}
+				any_scope_state = { 
+					has_claim_by = root
+				}
+				NOT = {
+					has_variable = risorgimento_unifying_stance
+					country_rank < root.country_rank
+				}
+			}
+		}
+
+		# Consolidate Germany
+		AND = {
+			OR = {
+				c:GER ?= this
+				c:NGF ?= this
+				c:SGF ?= this
+			}
+			$TARGET$ = {
+				OR = {
+					country_has_primary_culture = cu:north_german
+					country_has_primary_culture = cu:south_german
+				}
+				any_scope_state = { 
+					has_claim_by = root
+				}
+			}
+		}
+
+		AND = {
+			c:MEX ?= this
+			$TARGET$ = {
+				NOT = {
+					c:UCA ?= this
+				}
+				any_scope_state = {
+					state_region = s:STATE_CHIAPAS
+				}
+			}
+		}
+
+		AND = {
+			c:GUA ?= this
+			$TARGET$ = {
+				c:ALT ?= this
+			}
+		}
+
+		AND = {
+			has_journal_entry = je_acw_war
+			$TARGET$ = {
+				c:CSA ?= this
+			}
+		}
+
+		AND = {
+			has_journal_entry = je_risorgimento
+			has_variable = risorgimento_unifying_stance
+			$TARGET$ = { 
+				NOR = {
+					country_has_primary_culture = cu:south_italian
+					country_has_primary_culture = cu:north_italian
+				}
+				any_scope_state = {
+					state_region = {
+						OR = {
+							is_homeland = cu:south_italian
+							is_homeland = cu:north_italian
+						}
+					}
+				}
+			}
+		}
+
+		AND = {
+			has_strategy = ai_strategy_unify_italy
+			is_unification_candidate = ITA
+			$TARGET$ = {
+				is_unification_candidate = ITA
+			}
+		}
+
+		AND = {
+			has_journal_entry = je_scramble_for_africa
+			$TARGET$ = {
+				is_in_geographic_region = geographic_region_africa
+				OR = {
+					any_scope_building = {
+						OR = {
+							is_building_type = building_gold_mine
+							is_building_type = building_gold_field
+						}
+					}
+					country_has_primary_culture = cu:boer
+				}
+				is_subject = no
+			}
+		}
+
+		AND = {
+			has_journal_entry = je_scramble_for_africa
+			$TARGET$ = { 
+				is_in_geographic_region = geographic_region_africa
+				is_country_type = unrecognized 
+				OR = {
+					is_subject = no
+					top_overlord ?= {
+						is_country_type = unrecognized
+					}
+				}
+			}
+		}
 	}
 
 	can_reach_target_country_to_conquer = { TARGET_COUNTRY = scope:target_country }
@@ -465,70 +480,6 @@
 
 REPLACE:has_je_subjugation_reason = {
 	OR = {
-		AND = {
-			has_journal_entry = je_eastern_question_austria
-			$TARGET$ = {
-				owns_entire_state_region = STATE_BOSNIA
-			}
-		}
-		AND = {
-			has_journal_entry = je_eastern_question_russia
-			$TARGET$ = {
-				has_journal_entry = je_great_eastern_crisis
-			}
-		}
-		AND = {
-			has_journal_entry = je_suez_canal
-			NOT = { has_variable = suez_canal_purchase }
-			NOT = { 
-				has_global_variable = suez_canal_purchase_var
-				has_global_variable = suez_canal_complete
-			}
-			s:STATE_SINAI = {
-				any_scope_state = {
-					NOT = {
-						any_scope_building = { 
-							is_building_type = building_suez_canal 
-						}
-					}
-					owner = {
-						owns_treaty_port_in = STATE_SINAI
-						NOT = { 
-							has_variable = suez_survey_complete 
-						}
-					}
-				}
-			}
-			$TARGET$ = {
-				p:xC01060.state.owner = this
-			}
-		}
-		AND = {
-			has_journal_entry = je_panama_canal
-			NOT = { has_variable = panama_canal_purchase }
-			NOT = { 
-				has_global_variable = panama_canal_purchase_var
-				has_global_variable = panama_canal_complete
-			}
-			s:STATE_PANAMA = {
-				any_scope_state = {
-					NOT = {
-						any_scope_building = { 
-							is_building_type = building_panama_canal 
-						}
-					}
-					owner = {
-						owns_treaty_port_in = STATE_PANAMA
-						NOT = { 
-							has_variable = panama_survey_complete 
-						}
-					}
-				}
-			}
-			$TARGET$ = {
-				p:xD0EF40.state.owner = this
-			}
-		}
 		AND = {
 			OR = {
 				has_journal_entry = je_sick_man_syria
@@ -616,6 +567,71 @@ REPLACE:has_je_subjugation_reason = {
 				}
 			}
 		}
+
+		AND = {
+			has_journal_entry = je_eastern_question_austria
+			$TARGET$ = {
+				owns_entire_state_region = STATE_BOSNIA
+			}
+		}
+		AND = {
+			has_journal_entry = je_eastern_question_russia
+			$TARGET$ = {
+				has_journal_entry = je_great_eastern_crisis
+			}
+		}
+		AND = {
+			has_journal_entry = je_suez_canal
+			NOT = { has_variable = suez_canal_purchase }
+			NOT = { 
+				has_global_variable = suez_canal_purchase_var
+				has_global_variable = suez_canal_complete
+			}
+			s:STATE_SINAI = {
+				any_scope_state = {
+					NOT = {
+						any_scope_building = { 
+							is_building_type = building_suez_canal 
+						}
+					}
+					owner = {
+						owns_treaty_port_in = STATE_SINAI
+						NOT = { 
+							has_variable = suez_survey_complete 
+						}
+					}
+				}
+			}
+			$TARGET$ = {
+				p:xC01060.state.owner = this
+			}
+		}
+		AND = {
+			has_journal_entry = je_panama_canal
+			NOT = { has_variable = panama_canal_purchase }
+			NOT = { 
+				has_global_variable = panama_canal_purchase_var
+				has_global_variable = panama_canal_complete
+			}
+			s:STATE_PANAMA = {
+				any_scope_state = {
+					NOT = {
+						any_scope_building = { 
+							is_building_type = building_panama_canal 
+						}
+					}
+					owner = {
+						owns_treaty_port_in = STATE_PANAMA
+						NOT = { 
+							has_variable = panama_survey_complete 
+						}
+					}
+				}
+			}
+			$TARGET$ = {
+				p:xD0EF40.state.owner = this
+			}
+		}
 	}
 
 	can_reach_target_country_to_subjugate = { TARGET_COUNTRY = $TARGET$ }
@@ -623,8 +639,73 @@ REPLACE:has_je_subjugation_reason = {
 
 REPLACE:has_je_befriend_reason = {
 	country_rank <= $TARGET$.country_rank
-	
+
 	OR = {
+		AND = {
+			has_journal_entry = je_risorgimento
+			has_variable = rsm_friendship
+			c:RSM ?= $TARGET$
+		}
+
+		# Is also in has_je_reconcile_reason
+		AND = {
+			has_journal_entry = je_oregon
+			$TARGET$ = {
+				any_scope_state = {
+					OR = {
+						state_region = s:STATE_WASHINGTON
+						state_region = s:STATE_IDAHO
+						state_region = s:STATE_OREGON
+					}
+				}
+			}
+		}
+
+		# Is also in has_je_reconcile_reason
+		AND = {
+			c:GBR ?= this
+			$TARGET$ = { has_journal_entry = je_oregon }
+		}
+
+		AND = {
+			c:GBR ?= this
+			has_variable = committed_to_afghanistan_assistance
+			$TARGET$ = {
+				has_variable = AFG_appealed_to_GBR
+			}
+		}
+
+		AND = {
+			c:RUS ?= this
+			has_variable = committed_to_afghanistan_assistance
+			$TARGET$ = {
+				has_variable = AFG_appealed_to_RUS
+			}
+		}
+
+		AND = {
+			has_variable = sided_with_korean_gov
+			$TARGET$ = {
+				country_has_primary_culture = cu:korean
+				is_revolutionary = no
+			}
+		}
+
+		AND = {
+			has_variable = sided_with_korean_rebels
+			$TARGET$ = {
+				country_has_primary_culture = cu:korean
+				is_revolutionary = yes
+			}
+		}
+
+		AND = {
+			has_journal_entry = je_danubian_federation
+			$TARGET$ = {
+				has_variable = danubian_federation_receptive
+			}
+		}
+
 		AND = {
 			has_journal_entry = je_unify_afghanistan
 			$TARGET$ = {
@@ -665,7 +746,7 @@ REPLACE:has_je_befriend_reason = {
 
 		AND = {
 			has_journal_entry = je_texas_tex
-			$TARGET$ = { has_journal_entry = je_texas_usa }			
+			$TARGET$ = { has_journal_entry = je_texas_usa }
 		}
 
 		AND = {
@@ -702,35 +783,23 @@ REPLACE:has_je_befriend_reason = {
 
 		AND = {
 			has_journal_entry = je_christ_of_nations
-			$TARGET$ = { 
+			$TARGET$ = {
 				has_journal_entry = je_christ_of_nations
 			}
 		}
+	}
 
+	can_reach_target_country_to_protect = { TARGET_COUNTRY = $TARGET$ }
+}
+
+REPLACE:has_je_protect_reason = {
+	country_rank > $TARGET$.country_rank
+	
+	OR = {
 		AND = {
 			has_journal_entry = je_risorgimento
 			has_variable = rsm_friendship
 			c:RSM ?= $TARGET$
-		}
-
-		# Is also in has_je_reconcile_reason
-		AND = {
-			has_journal_entry = je_oregon
-			$TARGET$ = {
-				any_scope_state = {
-					OR = {
-						state_region = s:STATE_WASHINGTON
-						state_region = s:STATE_IDAHO
-						state_region = s:STATE_OREGON
-					}
-				}
-			}
-		}
-
-		# Is also in has_je_reconcile_reason
-		AND = {
-			c:GBR ?= this
-			$TARGET$ = { has_journal_entry = je_oregon }
 		}
 	
 		AND = {
@@ -748,6 +817,20 @@ REPLACE:has_je_befriend_reason = {
 				has_variable = AFG_appealed_to_RUS
 			}
 		}
+		
+		AND = {
+			c:GBR ?= this
+			$TARGET$ = {
+				has_modifier = modifier_south_persia_rifles
+			}
+		}
+		
+		AND = {
+			c:RUS ?= this
+			$TARGET$ = {
+				has_modifier = modifier_persian_cossack_brigade
+			}
+		}
 
 		AND = {
 			has_variable = sided_with_korean_gov
@@ -763,23 +846,29 @@ REPLACE:has_je_befriend_reason = {
 				country_has_primary_culture = cu:korean
 				is_revolutionary = yes
 			}
-		}			
+		}	
 
 		AND = {
-			has_journal_entry = je_danubian_federation
+			c:RUS ?= this
 			$TARGET$ = {
-				has_variable = danubian_federation_receptive
+				ai_russia_orthodox_balkan_client = yes
+			}
+			NOR = {
+				AND = {
+					has_journal_entry = je_tp_tsar_gendarme_of_europe
+					NOT = { has_variable = je_tp_tsar_gendarme_of_europe_button_4_complete }
+					$TARGET$ = {
+						is_subject = no
+						NOT = { is_in_same_power_bloc = c:RUS }
+					}
+				}
+				any_diplomatic_catalyst = {
+					is_diplomatic_catalyst_type = catalyst_declined_bloc_invite
+					target = $TARGET$
+				}
 			}
 		}
-	}
 
-	can_reach_target_country_to_protect = { TARGET_COUNTRY = $TARGET$ }
-}
-
-REPLACE:has_je_protect_reason = {
-	country_rank > $TARGET$.country_rank
-	
-	OR = {
 		AND = {
 			has_journal_entry = je_unite_the_principalities
 			$TARGET$ = { 
@@ -887,79 +976,6 @@ REPLACE:has_je_protect_reason = {
 				has_journal_entry = je_christ_of_nations
 			}
 		}
-		
-		AND = {
-			has_journal_entry = je_risorgimento
-			has_variable = rsm_friendship
-			c:RSM ?= $TARGET$
-		}
-	
-		AND = {
-			c:GBR ?= this
-			has_variable = committed_to_afghanistan_assistance
-			$TARGET$ = {
-				has_variable = AFG_appealed_to_GBR
-			}
-		}
-		
-		AND = {
-			c:RUS ?= this
-			has_variable = committed_to_afghanistan_assistance
-			$TARGET$ = {
-				has_variable = AFG_appealed_to_RUS
-			}
-		}
-		
-		AND = {
-			c:GBR ?= this
-			$TARGET$ = {
-				has_modifier = modifier_south_persia_rifles
-			}
-		}
-		
-		AND = {
-			c:RUS ?= this
-			$TARGET$ = {
-				has_modifier = modifier_persian_cossack_brigade
-			}
-		}
-
-		AND = {
-			has_variable = sided_with_korean_gov
-			$TARGET$ = {
-				country_has_primary_culture = cu:korean
-				is_revolutionary = no
-			}
-		}
-
-		AND = {
-			has_variable = sided_with_korean_rebels
-			$TARGET$ = {
-				country_has_primary_culture = cu:korean
-				is_revolutionary = yes
-			}
-		}	
-
-		AND = {
-			c:RUS ?= this
-			$TARGET$ = {
-				ai_russia_orthodox_balkan_client = yes
-			}
-			NOR = {
-				AND = {
-					has_journal_entry = je_tp_tsar_gendarme_of_europe
-					NOT = { has_variable = je_tp_tsar_gendarme_of_europe_button_4_complete }
-					$TARGET$ = {
-						is_subject = no
-						NOT = { is_in_same_power_bloc = c:RUS }
-					}
-				}
-				any_diplomatic_catalyst = {
-					is_diplomatic_catalyst_type = catalyst_declined_bloc_invite
-					target = $TARGET$
-				}
-			}
-		}
 	}
 
 	can_reach_target_country_to_protect = { TARGET_COUNTRY = $TARGET$ }
@@ -1065,6 +1081,115 @@ has_je_reconcile_reason = {
 			}
 		}
 	}
+}
+
+REPLACE:ai_has_systemic_conquest_reason = {
+	OR = {
+		$TARGET$ = { # They hold states we claim
+			any_scope_state = { has_claim_by = root }
+		}
+
+		$TARGET$ = { # They hold our cultural homelands
+			any_scope_state = { is_homeland_of_country_cultures = root }
+		}
+
+		has_diplomatic_pact = { # Our Rival
+			who = $TARGET$
+			type = rivalry
+		}
+
+		AND = { # Larger nations competing with eachother
+			has_overlapping_interests = $TARGET$
+			country_rank >= rank_value:major_power
+			$TARGET$ = { country_rank >= rank_value:major_power }
+		}
+
+		AND = { # Our glorious right to self-determination..
+			is_subject_of = $TARGET$
+			liberty_desire >= 50
+		}
+
+		AND = { # ..and our ungrateful rebellious subjects!
+			$TARGET$ = {
+				is_subject_of = root
+				liberty_desire >= 50
+			}
+		}
+
+		AND = { # Global pariah
+			country_rank >= rank_value:great_power
+			$TARGET$ = { infamy >= infamy_threshold:pariah }
+		}
+
+		ai_is_regional_objective_local_country = {
+			TYPE = aro:ai_regional_objective_acquire_states
+			TARGET = $TARGET$
+		}
+	}
+
+	can_reach_target_country_to_conquer = { TARGET_COUNTRY = $TARGET$ }
+}
+
+REPLACE:ai_has_systemic_subjugation_reason = {
+	country_rank > $TARGET$.country_rank
+	$TARGET$.country_rank <= rank_value:minor_power
+
+	OR = {
+		$TARGET$ = { ai_country_is_valid_colonization_target = yes }
+		AND = {
+			has_overlapping_interests = $TARGET$
+			relations:root <= relations_threshold:poor
+			NOT = { is_in_customs_union_with = $TARGET$ }
+			$TARGET$ = {
+				is_subject = no
+				NOT = { is_subject_of = root }
+			}
+		}
+		AND = { # Rebellious subject
+			$TARGET$ = {
+				is_subject_of = root
+				liberty_desire >= 50
+			}
+		}
+
+		ai_is_regional_objective_subjugate_target = { TARGET = $TARGET$ }
+	}
+
+	can_reach_target_country_to_subjugate = { TARGET_COUNTRY = $TARGET$ }
+}
+
+REPLACE:ai_has_systemic_befriend_reason = {
+	country_rank <= $TARGET$.country_rank
+
+	OR = {
+		AND = { # A stronger country we already have good relations with
+			has_overlapping_interests = $TARGET$
+			$TARGET$ = { relations:root >= relations_threshold:cordial }
+		}
+		any_rival_country = { # Potential ally against rival
+			has_overlapping_interests = $TARGET$
+		}
+	}
+
+	can_reach_target_country_to_protect = { TARGET_COUNTRY = $TARGET$ }
+}
+
+REPLACE:ai_has_systemic_protect_reason = {
+	country_rank > $TARGET$.country_rank
+
+	OR = {
+		AND = { # A weaker independent country
+			has_overlapping_interests = $TARGET$
+			$TARGET$ = { is_subject = no }
+		}
+		any_rival_country = { # Potential buffer state against rival
+			has_strategic_adjacency = $TARGET$
+		}
+
+		ai_is_regional_objective_protect_target = { TARGET = $TARGET$ }
+	}
+
+	can_reach_target_country_to_protect = { TARGET_COUNTRY = $TARGET$ }
 }
 
 REPLACE:should_carve_up_china = {
