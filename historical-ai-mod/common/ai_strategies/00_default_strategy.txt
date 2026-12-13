@@ -1284,7 +1284,7 @@ ai_strategy_default = {
 				}
 			}
 			add = {
-				value = 100
+				value = 50
 				desc = "kindred_secession"
 			}
 		}
@@ -4125,7 +4125,7 @@ ai_strategy_default = {
 						}
 					}
 				}
-				value = 10000
+				value = 100
 			}
 		}
 

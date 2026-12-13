@@ -209,7 +209,6 @@
 					}
 				}
 			}
-			can_reach_target_country_to_conquer = { TARGET_COUNTRY = scope:target_country }
 		}
 
 		AND = {
@@ -474,8 +473,6 @@
 			}
 		}
 	}
-
-	can_reach_target_country_to_conquer = { TARGET_COUNTRY = scope:target_country }
 }
 
 REPLACE:has_je_subjugation_reason = {
@@ -633,8 +630,6 @@ REPLACE:has_je_subjugation_reason = {
 			}
 		}
 	}
-
-	can_reach_target_country_to_subjugate = { TARGET_COUNTRY = $TARGET$ }
 }
 
 REPLACE:has_je_befriend_reason = {
@@ -788,8 +783,6 @@ REPLACE:has_je_befriend_reason = {
 			}
 		}
 	}
-
-	can_reach_target_country_to_protect = { TARGET_COUNTRY = $TARGET$ }
 }
 
 REPLACE:has_je_protect_reason = {
@@ -977,8 +970,6 @@ REPLACE:has_je_protect_reason = {
 			}
 		}
 	}
-
-	can_reach_target_country_to_protect = { TARGET_COUNTRY = $TARGET$ }
 }
 
 has_je_reconcile_reason = {
@@ -1081,115 +1072,6 @@ has_je_reconcile_reason = {
 			}
 		}
 	}
-}
-
-REPLACE:ai_has_systemic_conquest_reason = {
-	OR = {
-		$TARGET$ = { # They hold states we claim
-			any_scope_state = { has_claim_by = root }
-		}
-
-		$TARGET$ = { # They hold our cultural homelands
-			any_scope_state = { is_homeland_of_country_cultures = root }
-		}
-
-		has_diplomatic_pact = { # Our Rival
-			who = $TARGET$
-			type = rivalry
-		}
-
-		AND = { # Larger nations competing with eachother
-			has_overlapping_interests = $TARGET$
-			country_rank >= rank_value:major_power
-			$TARGET$ = { country_rank >= rank_value:major_power }
-		}
-
-		AND = { # Our glorious right to self-determination..
-			is_subject_of = $TARGET$
-			liberty_desire >= 50
-		}
-
-		AND = { # ..and our ungrateful rebellious subjects!
-			$TARGET$ = {
-				is_subject_of = root
-				liberty_desire >= 50
-			}
-		}
-
-		AND = { # Global pariah
-			country_rank >= rank_value:great_power
-			$TARGET$ = { infamy >= infamy_threshold:pariah }
-		}
-
-		ai_is_regional_objective_local_country = {
-			TYPE = aro:ai_regional_objective_acquire_states
-			TARGET = $TARGET$
-		}
-	}
-
-	can_reach_target_country_to_conquer = { TARGET_COUNTRY = $TARGET$ }
-}
-
-REPLACE:ai_has_systemic_subjugation_reason = {
-	country_rank > $TARGET$.country_rank
-	$TARGET$.country_rank <= rank_value:minor_power
-
-	OR = {
-		$TARGET$ = { ai_country_is_valid_colonization_target = yes }
-		AND = {
-			has_overlapping_interests = $TARGET$
-			relations:root <= relations_threshold:poor
-			NOT = { is_in_customs_union_with = $TARGET$ }
-			$TARGET$ = {
-				is_subject = no
-				NOT = { is_subject_of = root }
-			}
-		}
-		AND = { # Rebellious subject
-			$TARGET$ = {
-				is_subject_of = root
-				liberty_desire >= 50
-			}
-		}
-
-		ai_is_regional_objective_subjugate_target = { TARGET = $TARGET$ }
-	}
-
-	can_reach_target_country_to_subjugate = { TARGET_COUNTRY = $TARGET$ }
-}
-
-REPLACE:ai_has_systemic_befriend_reason = {
-	country_rank <= $TARGET$.country_rank
-
-	OR = {
-		AND = { # A stronger country we already have good relations with
-			has_overlapping_interests = $TARGET$
-			$TARGET$ = { relations:root >= relations_threshold:cordial }
-		}
-		any_rival_country = { # Potential ally against rival
-			has_overlapping_interests = $TARGET$
-		}
-	}
-
-	can_reach_target_country_to_protect = { TARGET_COUNTRY = $TARGET$ }
-}
-
-REPLACE:ai_has_systemic_protect_reason = {
-	country_rank > $TARGET$.country_rank
-
-	OR = {
-		AND = { # A weaker independent country
-			has_overlapping_interests = $TARGET$
-			$TARGET$ = { is_subject = no }
-		}
-		any_rival_country = { # Potential buffer state against rival
-			has_strategic_adjacency = $TARGET$
-		}
-
-		ai_is_regional_objective_protect_target = { TARGET = $TARGET$ }
-	}
-
-	can_reach_target_country_to_protect = { TARGET_COUNTRY = $TARGET$ }
 }
 
 REPLACE:should_carve_up_china = {
