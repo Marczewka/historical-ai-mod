@@ -116,7 +116,7 @@ canal_events.3 = { #Deal accepted
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 
 	duration = 3
-	
+
 	immediate = {
 		set_global_variable = suez_canal_purchase_var
 	}

@@ -1,7 +1,7 @@
 ﻿suez_survey_decision = {
 	is_shown = {
-		NOT = { 
-			has_variable = survey_suez_taken 
+		NOT = {
+			has_variable = survey_suez_taken
 			has_global_variable = suez_canal_complete
 			AND = {
 				has_global_variable = suez_canal_purchase_var
@@ -36,7 +36,7 @@
 		has_technology_researched = colonization
 		produced_bureaucracy > 1000
 	}
-	
+
 	when_taken = {
 		set_variable = {
 			name = survey_suez_taken
@@ -61,7 +61,7 @@
 				has_strategy = ai_strategy_armed_isolationism
 			}
 			multiply = 0
-		}		
+		}
 		if = {
 			limit = {
 			OR = {
@@ -70,7 +70,7 @@
 			}
 			}
 			multiply = 0
-		}		
+		}
 	}
 }
 
@@ -93,7 +93,7 @@ stop_suez_survey_decision = {
 suez_canal_purchase = {
 	is_shown = {
 		has_variable = suez_canal_purchase
-		NOT = { 
+		NOT = {
 			has_global_variable = suez_canal_purchase_var
 			has_global_variable = suez_canal_complete
 		}
@@ -104,8 +104,8 @@ suez_canal_purchase = {
 				}
 				owner = {
 					owns_treaty_port_in = STATE_SINAI
-					NOT = { 
-						has_variable = suez_survey_complete 
+					NOT = {
+						has_variable = suez_survey_complete
 					}
 				}
 			}
@@ -116,7 +116,7 @@ suez_canal_purchase = {
 		gdp > 50000000
 		p:xC01060.state.owner = {
 			relations:root >= relations_threshold:cordial
-		} 
+		}
 		NOT = { has_war_with = ROOT }
 	}
 
@@ -128,7 +128,7 @@ suez_canal_purchase = {
 					any_scope_state = {
 						owner = {
 							owns_treaty_port_in = STATE_SINAI
-							is_player = no 
+							is_player = no
 						}
 					}
 				}
@@ -138,7 +138,7 @@ suez_canal_purchase = {
 					random_scope_state = {
 						limit = {
 							owner = {
-								owns_treaty_port_in = STATE_SINAI 
+								owns_treaty_port_in = STATE_SINAI
 							}
 						}
 						owner = {
@@ -177,12 +177,12 @@ suez_canal_purchase = {
 			add = 10
 		}
 		if = {
-			limit = { 
+			limit = {
 				net_fixed_income > 100000
 				gold_reserves > 0
 			}
 			add = 10
-		}		
+		}
 		if = {
 			limit = {
 				OR = {
@@ -191,14 +191,14 @@ suez_canal_purchase = {
 				}
 			}
 			multiply = 0
-		}		
+		}
 	}
 }
 
 panama_survey_decision = {
 	is_shown = {
-		NOT = { 
-			has_variable = survey_panama_taken 
+		NOT = {
+			has_variable = survey_panama_taken
 			has_global_variable = panama_canal_complete
 			AND = {
 				has_global_variable = panama_canal_purchase_var
@@ -233,7 +233,7 @@ panama_survey_decision = {
 		has_technology_researched = civilizing_mission
 		produced_bureaucracy > 1000
 	}
-	
+
 	when_taken = {
 		set_variable = {
 			name = survey_panama_taken
@@ -258,7 +258,7 @@ panama_survey_decision = {
 				has_strategy = ai_strategy_armed_isolationism
 			}
 			multiply = 0
-		}		
+		}
 		if = {
 			limit = {
 				OR = {
@@ -267,7 +267,7 @@ panama_survey_decision = {
 				}
 			}
 			multiply = 0
-		}		
+		}
 	}
 }
 
@@ -291,7 +291,7 @@ panama_canal_purchase = {
 	is_shown = {
 		is_subject = no
 		has_variable = panama_canal_purchase
-		NOT = { 
+		NOT = {
 			has_global_variable = panama_canal_purchase_var
 			has_global_variable = panama_canal_complete
 		}
@@ -302,8 +302,8 @@ panama_canal_purchase = {
 				}
 				owner = {
 					owns_treaty_port_in = STATE_PANAMA
-					NOT = { 
-						has_variable = panama_survey_complete 
+					NOT = {
+						has_variable = panama_survey_complete
 					}
 				}
 			}
@@ -314,7 +314,7 @@ panama_canal_purchase = {
 		gdp > 50000000
 		p:xD0EF40.state.owner = {
 			relations:root >= relations_threshold:cordial
-		} 
+		}
 		NOT = { has_war_with = ROOT }
 	}
 
@@ -324,9 +324,9 @@ panama_canal_purchase = {
 			limit = {
 				s:STATE_PANAMA = {
 					any_scope_state = {
-						owner = { 
+						owner = {
 							owns_treaty_port_in = STATE_PANAMA
-							is_player = no 
+							is_player = no
 						}
 					}
 				}
@@ -375,7 +375,7 @@ panama_canal_purchase = {
 			add = 10
 		}
 		if = {
-			limit = { 
+			limit = {
 				net_fixed_income > 100000
 				gold_reserves > 0
 			}
@@ -389,6 +389,6 @@ panama_canal_purchase = {
 				}
 			}
 			multiply = 0
-		}		
+		}
 	}
 }

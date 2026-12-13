@@ -3,7 +3,7 @@
 		has_variable = colonized_patagonia
 		OR = {
 			s:STATE_ARAUCANIA = {
-				NOR = { 
+				NOR = {
 					is_homeland = cu:south_andean
 					is_homeland = cu:platinean
 					is_homeland = cu:chilean
@@ -15,7 +15,7 @@
 				}
 			}
 			s:STATE_PATAGONIA = {
-				NOR = { 
+				NOR = {
 					is_homeland = cu:south_andean
 					is_homeland = cu:platinean
 					is_homeland = cu:chilean
@@ -36,7 +36,7 @@
 				custom_tooltip = {
 					text = arucania_not_conquered_tt
 					s:STATE_ARAUCANIA = {
-						NOR = { 
+						NOR = {
 							is_homeland = cu:south_andean
 							is_homeland = cu:platinean
 							is_homeland = cu:chilean
@@ -54,7 +54,7 @@
 				custom_tooltip = {
 					text = patagonia_not_conquered_tt
 					s:STATE_PATAGONIA = {
-						NOR = { 
+						NOR = {
 							is_homeland = cu:south_andean
 							is_homeland = cu:platinean
 							is_homeland = cu:chilean

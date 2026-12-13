@@ -2,7 +2,7 @@
 	name = "je_risorgimento_austrian_radicals_button"
 	desc = "je_risorgimento_austrian_radicals_button_desc"
 
-	visible = { 
+	visible = {
 		NOT = {
 			is_subject = yes
 		}
@@ -159,7 +159,7 @@ REPLACE:je_risorgimento_italian_radicals_button = {
 	name = "je_risorgimento_italian_radicals_button"
 	desc = "je_risorgimento_italian_radicals_button_desc"
 
-	visible = { 
+	visible = {
 		NOT = {
 			is_subject = yes
 		}
@@ -282,7 +282,7 @@ je_risorgimento_italian_unification_button = {
 	name = "je_risorgimento_italian_unification_button"
 	desc = "je_risorgimento_italian_unification_button_desc"
 
-	visible = { 
+	visible = {
 		NOT = {
 			is_subject = yes
 		}
@@ -344,7 +344,7 @@ je_risorgimento_change_stance_button = {
 	name = "je_risorgimento_change_stance_button"
 	desc = "je_risorgimento_change_stance_button_desc"
 
-	visible = { 
+	visible = {
 		has_variable = risorgimento_anti_unifying_stance
 	}
 
@@ -374,8 +374,8 @@ je_risorgimento_change_stance_button = {
 		}
 		if = {
 			limit = {
-				NOR = { 
-					has_law_or_variant = law_type:law_autocracy 
+				NOR = {
+					has_law_or_variant = law_type:law_autocracy
 					has_law_or_variant = law_type:law_oligarchy
 				}
 			}
@@ -383,7 +383,7 @@ je_risorgimento_change_stance_button = {
 		}
 		if = {
 			limit = {
-				OR = { 
+				OR = {
 					has_law_or_variant = law_type:law_census_voting
 					has_law_or_variant = law_type:law_universal_suffrage
 				}
@@ -392,7 +392,7 @@ je_risorgimento_change_stance_button = {
 		}
 		if = {
 			limit = {
-				NOT = { 
+				NOT = {
 					has_law_or_variant = law_type:law_traditionalism
 				}
 			}
@@ -411,7 +411,7 @@ je_risorgimento_change_stance_button = {
 					has_ideology = ideology:ideology_liberal
 					has_ideology = ideology:ideology_liberal_modern
 					leader = {
-						OR = {						
+						OR = {
 							has_ideology = ideology:ideology_radical
 							has_ideology = ideology:ideology_jingoist_leader
 						}
@@ -492,7 +492,7 @@ je_christ_of_nations_unification_button = {
 	name = "je_christ_of_nations_unification_button"
 	desc = "je_christ_of_nations_unification_button_desc"
 
-	visible = { 
+	visible = {
 		NOT = {
 			is_subject = yes
 		}

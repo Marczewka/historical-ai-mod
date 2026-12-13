@@ -73,7 +73,7 @@
 		conclusion_desc = je_standard_failure_conclusion_desc
 		trigger = {
 			s:STATE_ARAUCANIA = {
-				OR = { 
+				OR = {
 					is_homeland = cu:south_andean
 					is_homeland = cu:platinean
 					is_homeland = cu:chilean
@@ -85,7 +85,7 @@
 				}
 			}
 			s:STATE_PATAGONIA = {
-				OR = { 
+				OR = {
 					is_homeland = cu:south_andean
 					is_homeland = cu:platinean
 					is_homeland = cu:chilean
@@ -112,6 +112,6 @@
 
 	weight = 20
 
-		
+
 	should_be_pinned_by_default_uninvolved_or_context = yes
 }

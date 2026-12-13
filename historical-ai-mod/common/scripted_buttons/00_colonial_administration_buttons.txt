@@ -108,7 +108,7 @@
 			cede_state_trigger = {
 				has_variable = state_to_cede
 			}
-			on_created = { 
+			on_created = {
 				set_variable = senegal_subject_var
 				set_variable = {
 					name = newly_formed_colonial_nation_var
@@ -178,7 +178,7 @@ je_colonial_administration_button_zanj = {
 		#prevents splitting off during diplo play or war as it invalidates wargoals. is_at_war is there for clarity for players even though it's technically included in the former
 		is_diplomatic_play_committed_participant = no
 		is_at_war = no
-		
+
 		custom_tooltip = {
 			text = colonial_administration_cooldown
 			NOT = {
@@ -259,7 +259,7 @@ je_colonial_administration_button_zanj = {
 			cede_state_trigger = {
 				has_variable = state_to_cede
 			}
-			on_created = { 
+			on_created = {
 				set_variable = zanj_subject_var
 				set_variable = {
 					name = newly_formed_colonial_nation_var
@@ -272,7 +272,7 @@ je_colonial_administration_button_zanj = {
 				activate_law = law_type:law_colonial_administration
 				add_modifier = {
 					name = colonial_administration
-				}				
+				}
 			}
 		}
 		hidden_effect = {
@@ -329,7 +329,7 @@ je_colonial_administration_button_southern_africa = {
 		#prevents splitting off during diplo play or war as it invalidates wargoals. is_at_war is there for clarity for players even though it's technically included in the former
 		is_diplomatic_play_committed_participant = no
 		is_at_war = no
-		
+
 		custom_tooltip = {
 			text = colonial_administration_cooldown
 			NOT = {
@@ -410,7 +410,7 @@ je_colonial_administration_button_southern_africa = {
 			cede_state_trigger = {
 				has_variable = state_to_cede
 			}
-			on_created = { 
+			on_created = {
 				set_variable = southern_africa_subject_var
 				set_variable = {
 					name = newly_formed_colonial_nation_var
@@ -423,7 +423,7 @@ je_colonial_administration_button_southern_africa = {
 				activate_law = law_type:law_colonial_administration
 				add_modifier = {
 					name = colonial_administration
-				}				
+				}
 			}
 		}
 		hidden_effect = {
@@ -480,7 +480,7 @@ je_colonial_administration_button_congo = {
 		#prevents splitting off during diplo play or war as it invalidates wargoals. is_at_war is there for clarity for players even though it's technically included in the former
 		is_diplomatic_play_committed_participant = no
 		is_at_war = no
-		
+
 		custom_tooltip = {
 			text = colonial_administration_cooldown
 			NOT = {
@@ -561,7 +561,7 @@ je_colonial_administration_button_congo = {
 			cede_state_trigger = {
 				has_variable = state_to_cede
 			}
-			on_created = { 
+			on_created = {
 				set_variable = congo_subject_var
 				set_variable = {
 					name = newly_formed_colonial_nation_var
@@ -574,7 +574,7 @@ je_colonial_administration_button_congo = {
 				activate_law = law_type:law_colonial_administration
 				add_modifier = {
 					name = colonial_administration
-				}			
+				}
 			}
 		}
 		hidden_effect = {
@@ -622,7 +622,7 @@ je_colonial_administration_button_expand_senegal = {
 		#prevents expanding during diplo play or war as it invalidates wargoals. is_at_war is there for clarity for players even though it's technically included in the former
 		is_diplomatic_play_committed_participant = no
 		is_at_war = no
-		
+
 		OR = {
 			any_scope_state = {
 				region = sr:region_west_africa
@@ -759,7 +759,7 @@ je_colonial_administration_button_expand_zanj = {
 		#prevents expanding during diplo play or war as it invalidates wargoals. is_at_war is there for clarity for players even though it's technically included in the former
 		is_diplomatic_play_committed_participant = no
 		is_at_war = no
-		
+
 		OR = {
 			any_scope_state = {
 				region = sr:region_east_africa
@@ -895,7 +895,7 @@ je_colonial_administration_button_expand_southern_africa = {
 		#prevents expanding during diplo play or war as it invalidates wargoals. is_at_war is there for clarity for players even though it's technically included in the former
 		is_diplomatic_play_committed_participant = no
 		is_at_war = no
-		
+
 		OR = {
 			any_scope_state = {
 				region = sr:region_southern_africa
@@ -1031,7 +1031,7 @@ je_colonial_administration_button_expand_congo = {
 		#prevents expanding during diplo play or war as it invalidates wargoals. is_at_war is there for clarity for players even though it's technically included in the former
 		is_diplomatic_play_committed_participant = no
 		is_at_war = no
-		
+
 		OR = {
 			any_scope_state = {
 				region = sr:region_equatorial_africa

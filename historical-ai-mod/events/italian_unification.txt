@@ -401,7 +401,7 @@ italian_unification.4 = {
 			trigger_event = { id = italian_unification.6 popup = yes }
 		}
 	}
-	
+
 	option = {
 		name = italian_unification.4.c
 		trigger = {
@@ -441,7 +441,7 @@ italian_unification.5 = {
 	}
 
 	immediate = {
-		
+
 	}
 
 	option = {
@@ -473,9 +473,9 @@ italian_unification.5 = {
 				add_radicals = {
 					value = -1
 					culture = cu:south_italian
-				}				
+				}
 			}
-		}	
+		}
 		annex_with_incorporation = scope:italian_pannational_country
 	}
 	option = {
@@ -520,7 +520,7 @@ italian_unification.6 = {
 	}
 
 	immediate = {
-		
+
 	}
 
 	option = {
@@ -864,9 +864,9 @@ italian_unification.10 = {
 		root = {
 			save_scope_as = italian_unifier_candidate
 		}
-		set_variable = { 
-			name = stance_cooldown_var 
-			days = normal_modifier_time 
+		set_variable = {
+			name = stance_cooldown_var
+			days = normal_modifier_time
 		}
 	}
 
@@ -1013,7 +1013,7 @@ italian_unification.10 = {
 				}
 				NOT = {
 					leader = {
-						OR = {						
+						OR = {
 							has_ideology = ideology:ideology_radical
 							has_ideology = ideology:ideology_jingoist_leader
 						}

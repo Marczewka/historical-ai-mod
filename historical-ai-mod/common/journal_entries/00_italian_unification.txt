@@ -1,6 +1,6 @@
 ﻿je_risorgimento = {
 	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
-	
+
 	group = je_group_historical_content
 
 	activation_description = {
@@ -60,8 +60,8 @@
 				}
 			}
 		}
-	}	
-	
+	}
+
 	scripted_button = je_risorgimento_austrian_radicals_button
 	scripted_button = je_risorgimento_italian_radicals_button
 	scripted_button = je_risorgimento_italian_unification_button
@@ -82,12 +82,12 @@
 		}
 		trigger_event = { id = italian_unification.10 popup = yes }
 	}
-		
+
 	possible = {
 		any_country = {
 			OR = {
 				country_has_primary_culture = cu:north_italian
-				country_has_primary_culture = cu:south_italian				
+				country_has_primary_culture = cu:south_italian
 			}
 			has_technology_researched = nationalism
 		}
@@ -167,6 +167,6 @@
 
 	weight = 100
 
-		
+
 	should_be_pinned_by_default_uninvolved_or_context = yes
 }

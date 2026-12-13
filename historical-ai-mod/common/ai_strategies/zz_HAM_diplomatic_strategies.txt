@@ -42,5 +42,5 @@ INJECT:ai_strategy_economic_imperialism = {
 				has_technology_researched = nationalism
 			}
 		}
-	}	
+	}
 }

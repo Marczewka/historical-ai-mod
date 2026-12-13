@@ -22,7 +22,7 @@
 			}
 		}
 	}
-	
+
 	scripted_button = je_sell_alaska_button
 
 	possible = {
@@ -133,7 +133,7 @@
 
 	transferable = no
 
-		
+
 	should_be_pinned_by_default_uninvolved_or_context = yes
 }
 
@@ -189,14 +189,14 @@ je_alaska = {
 				save_scope_as = alaska_state
 				owner = {
 					if = {
-						limit = { 
-							is_subject = no 
+						limit = {
+							is_subject = no
 						}
 						save_scope_as = alaska_overlord
 					}
 					else = {
-						overlord = { 
-							save_scope_as = alaska_overlord 
+						overlord = {
+							save_scope_as = alaska_overlord
 						}
 					}
 				}
@@ -282,6 +282,6 @@ je_alaska = {
 
 	transferable = no
 
-		
+
 	should_be_pinned_by_default_uninvolved_or_context = yes
 }

@@ -1250,7 +1250,7 @@ ai_strategy_default = {
 
 		### Savoy
 		if = {
-			limit = { 
+			limit = {
 				c:FRA ?= this
 				scope:country = {
 					has_journal_entry = je_risorgimento
@@ -1269,7 +1269,7 @@ ai_strategy_default = {
 
 		### Kindred Secession
 		if = {
-			limit = { 
+			limit = {
 				scope:is_initiator = yes
 				scope:diplomatic_play_type = play_type:dp_secession
 				scope:country = {
@@ -1803,7 +1803,7 @@ ai_strategy_default = {
 
 		### Protect Afghanistan and Persia
 		if = {
-			limit = { 
+			limit = {
 				OR = {
 					AND = {
 						c:GBR ?= this
@@ -1830,7 +1830,7 @@ ai_strategy_default = {
 								play_participant_has_war_goal_of_type_against = {
 									type = make_protectorate
 									target = scope:target_country
-								}								
+								}
 							}
 						}
 					}
@@ -1859,19 +1859,19 @@ ai_strategy_default = {
 								play_participant_has_war_goal_of_type_against = {
 									type = make_protectorate
 									target = scope:target_country
-								}								
+								}
 							}
 						}
 					}
 				}
-				
+
 			}
 			add = 30
 		}
 
 		### Savoy
 		if = {
-			limit = { 
+			limit = {
 				c:FRA ?= this
 				scope:target_country = {
 					has_journal_entry = je_risorgimento
@@ -1886,7 +1886,7 @@ ai_strategy_default = {
 
 		### Risorgimento
 		if = {
-			limit = { 
+			limit = {
 				has_variable = risorgimento_unifying_stance
 				scope:target_country = {
 					is_secessionist = yes
@@ -3416,7 +3416,7 @@ ai_strategy_default = {
 
 				if = {
 					limit = {
-						has_strategic_land_adjacency = scope:target_state		
+						has_strategic_land_adjacency = scope:target_state
 					}
 					multiply = 1.50
 				}
@@ -3643,7 +3643,7 @@ ai_strategy_default = {
 
 						multiply = 0.5
 					}
-					
+
 					if = {
 						limit = {
 							AND = {
@@ -4112,8 +4112,8 @@ ai_strategy_default = {
 			if = {
 				limit = { scope:overlord = { country_rank < root.country_rank } }
 				value = -10
-			}				
-		}	
+			}
+		}
 
 		add = {
 			if = {
@@ -4657,14 +4657,14 @@ ai_strategy_default = {
 
 		# Consolidate Italy
 		if = {
-			limit = { 
+			limit = {
 				c:ITA ?= this
 				scope:target_country = {
 					OR = {
 						country_has_primary_culture = cu:north_italian
 						country_has_primary_culture = cu:south_italian
 					}
-					any_scope_state = { 
+					any_scope_state = {
 						has_claim_by = root
 					}
 				}
@@ -4674,14 +4674,14 @@ ai_strategy_default = {
 
 		# Consolidate Germany
 		if = {
-			limit = { 
+			limit = {
 				c:GER ?= this
 				scope:target_country = {
 					OR = {
 						country_has_primary_culture = cu:north_german
 						country_has_primary_culture = cu:south_german
 					}
-					any_scope_state = { 
+					any_scope_state = {
 						has_claim_by = root
 					}
 				}
@@ -4694,7 +4694,7 @@ ai_strategy_default = {
 	# Using this value in other strategies will function additively
 	aggression = {
 		value = 0.5
-		
+
 		if = {
 			limit = { has_je_conquest_reason = { TARGET = scope:target_country } }
 			add = 5
@@ -4705,7 +4705,7 @@ ai_strategy_default = {
 				scope:target_country = { NOT = { is_subject_of = root } }
 			}
 			add = 5
-		}	
+		}
 
 		# Revanchism
 		if = {
@@ -4720,13 +4720,13 @@ ai_strategy_default = {
 							country_rank < rank_value:unrecognized_major_power
 						}
 					}
-					any_scope_state = { 
+					any_scope_state = {
 						OR = {
 							AND = {
-								is_split_state = yes 
-								state_region = { 
-									any_scope_state = { 
-										owner = ROOT 
+								is_split_state = yes
+								state_region = {
+									any_scope_state = {
+										owner = ROOT
 										is_incorporated = yes
 									}
 								}
@@ -4994,7 +4994,7 @@ ai_strategy_default = {
 							state_region = s:STATE_OKLAHOMA # if they somehow lose it
 						}
 					}
-					NOT = { has_journal_entry = je_texas_tex }	
+					NOT = { has_journal_entry = je_texas_tex }
 				}
 			}
 			add = 100 # 5
@@ -5827,7 +5827,7 @@ ai_strategy_default = {
 
 		if = {
 			limit = {
-				c:GBR ?= this 
+				c:GBR ?= this
 				has_technology_researched = civilizing_mission
 				scope:target_country = {
 					OR = {
@@ -5835,21 +5835,21 @@ ai_strategy_default = {
 						capital.state_region = s:STATE_MALAYA
 					}
 					is_country_type = unrecognized
-				}						
+				}
 			}
 			add = 25
 		}
 
 		# Consolidate Italy
 		if = {
-			limit = { 
+			limit = {
 				c:ITA ?= this
 				scope:target_country = {
 					OR = {
 						country_has_primary_culture = cu:north_italian
 						country_has_primary_culture = cu:south_italian
 					}
-					any_scope_state = { 
+					any_scope_state = {
 						has_claim_by = root
 					}
 					NOT = {
@@ -5863,7 +5863,7 @@ ai_strategy_default = {
 
 		# Consolidate Germany
 		if = {
-			limit = { 
+			limit = {
 				OR = {
 					c:GER ?= this
 					c:NGF ?= this
@@ -5874,7 +5874,7 @@ ai_strategy_default = {
 						country_has_primary_culture = cu:north_german
 						country_has_primary_culture = cu:south_german
 					}
-					any_scope_state = { 
+					any_scope_state = {
 						has_claim_by = root
 					}
 				}
@@ -7485,7 +7485,7 @@ ai_strategy_default = {
 			}
 			add = 500
 		}
-		
+
 		if = {
 			limit = {
 				scope:region = sr:region_arabia
@@ -9244,7 +9244,7 @@ ai_strategy_default = {
 
 					if = {
 						limit = {
-							c:GBR ?= this 
+							c:GBR ?= this
 							has_technology_researched = civilizing_mission
 							scope:target_country = {
 								OR = {
@@ -9252,7 +9252,7 @@ ai_strategy_default = {
 									capital.state_region = s:STATE_MALAYA
 								}
 								is_country_type = unrecognized
-							}						
+							}
 						}
 						add = 1000
 					}
@@ -9707,7 +9707,7 @@ ai_strategy_default = {
 
 					if = {
 						limit = {
-							c:GBR ?= this 
+							c:GBR ?= this
 							has_technology_researched = civilizing_mission
 							scope:target_country = {
 								OR = {
@@ -9715,7 +9715,7 @@ ai_strategy_default = {
 									capital.state_region = s:STATE_MALAYA
 								}
 								is_country_type = unrecognized
-							}						
+							}
 						}
 						add = 500
 					}
@@ -10424,14 +10424,14 @@ ai_strategy_default = {
 
 			if = {
 				limit = {
-					c:GBR ?= this 
+					c:GBR ?= this
 					scope:target_country = {
 						OR = {
 							capital.state_region = s:STATE_NORTH_BORNEO
 							capital.state_region = s:STATE_MALAYA
 						}
 						is_country_type = unrecognized
-					}						
+					}
 				}
 				add = 25
 			}
@@ -10825,9 +10825,9 @@ ai_strategy_default = {
 						has_diplomatic_pact = {
 							who = scope:target_country
 							type = rivalry
-						}	
+						}
 					}
-					
+
 					add = 25
 				}
 
