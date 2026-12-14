@@ -1,0 +1,210 @@
+﻿# Can the scope country reach $TARGET_COUNTRY$ directly or through its war participants
+can_reach_target_country_with_war_participants = {
+	save_temporary_scope_as = military_reach_evaluator
+	$TARGET_COUNTRY$ = { save_temporary_scope_as = military_reach_country_target }
+
+	OR = {
+		has_military_reach = {
+			target = scope:military_reach_country_target
+			min_reach = $MIN_REACH$
+			min_shippable_strength = $MIN_SHIPPABLE_STRENGTH$
+		}
+		scope:military_reach_country_target = {
+			any_subject_or_below = {
+				is_forced_to_join_plays = scope:military_reach_country_target
+				save_temporary_scope_as = military_reach_war_participant
+				OR = {
+					is_adjacent_to_country = scope:military_reach_country_target
+					scope:military_reach_country_target = {
+						any_subject_or_below = {
+							is_forced_to_join_plays = scope:military_reach_country_target
+							is_adjacent_to_country = scope:military_reach_country_target
+							is_adjacent_to_country = scope:military_reach_war_participant
+						}
+					}
+				}
+				scope:military_reach_evaluator = {
+					has_military_reach = {
+						target = scope:military_reach_war_participant
+						min_reach = $MIN_REACH$
+						min_shippable_strength = $MIN_SHIPPABLE_STRENGTH$
+					}
+				}
+			}
+		}
+		AND = {
+			scope:military_reach_country_target = {
+				is_subject = yes
+				overlord = {
+					save_temporary_scope_as = military_reach_overlord
+					OR = {
+						AND = {
+							is_adjacent_to_country = scope:military_reach_country_target
+							save_temporary_scope_as = military_reach_war_participant
+							scope:military_reach_evaluator = {
+								has_military_reach = {
+									target = scope:military_reach_war_participant
+									min_reach = $MIN_REACH$
+									min_shippable_strength = $MIN_SHIPPABLE_STRENGTH$
+								}
+							}
+						}
+						any_subject_or_below = {
+							NOT = { this = scope:military_reach_country_target }
+							is_forced_to_join_plays = scope:military_reach_overlord
+							is_adjacent_to_country = scope:military_reach_country_target
+							save_temporary_scope_as = military_reach_war_participant
+							scope:military_reach_evaluator = {
+								has_military_reach = {
+									target = scope:military_reach_war_participant
+									min_reach = $MIN_REACH$
+									min_shippable_strength = $MIN_SHIPPABLE_STRENGTH$
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# Can the scope country get an army into $TARGET_COUNTRY$ well enough to take and hold territory
+REPLACE:can_reach_target_country_to_conquer = {
+	$TARGET_COUNTRY$ = { save_temporary_scope_as = military_reach_target }
+	custom_tooltip = {
+		text = can_reach_to_conquer_tt
+		has_diplomatic_relevance = $TARGET_COUNTRY$
+		can_reach_target_country_with_war_participants = {
+			TARGET_COUNTRY = $TARGET_COUNTRY$
+			MIN_REACH = ai_military_reach_conquer
+			MIN_SHIPPABLE_STRENGTH = ai_military_reach_conquer_min_shippable_strength
+		}
+	}
+}
+
+# Can the scope country get an army into $TARGET_STATE$ well enough to take and hold territory
+REPLACE:can_reach_target_state_to_conquer = {
+	$TARGET_STATE$ = { save_temporary_scope_as = military_reach_target }
+	custom_tooltip = {
+		text = can_reach_state_to_conquer_tt
+		has_diplomatic_relevance = $TARGET_STATE$.owner
+		has_military_reach = {
+			target = $TARGET_STATE$
+			min_reach = ai_military_reach_conquer
+			min_shippable_strength = ai_military_reach_conquer_min_shippable_strength
+		}
+	}
+}
+
+# Can the scope country get an army into $TARGET_COUNTRY$ well enough to force it into subjecthood or dominate it
+REPLACE:can_reach_target_country_to_subjugate = {
+	$TARGET_COUNTRY$ = { save_temporary_scope_as = military_reach_target }
+	custom_tooltip = {
+		text = can_reach_to_subjugate_tt
+		has_diplomatic_relevance = $TARGET_COUNTRY$
+		can_reach_target_country_with_war_participants = {
+			TARGET_COUNTRY = $TARGET_COUNTRY$
+			MIN_REACH = ai_military_reach_subjugate
+			MIN_SHIPPABLE_STRENGTH = ai_military_reach_subjugate_min_shippable_strength
+		}
+	}
+}
+
+# Can the scope country get an army into $TARGET_COUNTRY$ well enough to fight a limited war over it, such as opening its market or taking a treaty port
+REPLACE:can_reach_target_country_to_coerce = {
+	$TARGET_COUNTRY$ = { save_temporary_scope_as = military_reach_target }
+	custom_tooltip = {
+		text = can_reach_to_coerce_tt
+		has_diplomatic_relevance = $TARGET_COUNTRY$
+		can_reach_target_country_with_war_participants = {
+			TARGET_COUNTRY = $TARGET_COUNTRY$
+			MIN_REACH = ai_military_reach_coerce
+			MIN_SHIPPABLE_STRENGTH = ai_military_reach_coerce_min_shippable_strength
+		}
+	}
+}
+
+# Can the scope country get an army into $TARGET_STATE$ well enough to fight a limited war over it, such as opening its market or taking a treaty port
+REPLACE:can_reach_target_state_to_coerce = {
+	$TARGET_STATE$ = { save_temporary_scope_as = military_reach_target }
+	custom_tooltip = {
+		text = can_reach_state_to_coerce_tt
+		has_diplomatic_relevance = $TARGET_STATE$.owner
+		has_military_reach = {
+			target = $TARGET_STATE$
+			min_reach = ai_military_reach_coerce
+			min_shippable_strength = ai_military_reach_coerce_min_shippable_strength
+		}
+	}
+}
+
+# Can the scope country get an army into $TARGET_COUNTRY$ well enough to send help to it or count as a meaningful friend to it
+# A power bloc leader can always protect its members
+REPLACE:can_reach_target_country_to_protect = {
+	$TARGET_COUNTRY$ = { save_temporary_scope_as = military_reach_target }
+	custom_tooltip = {
+		text = can_reach_to_protect_tt
+		has_diplomatic_relevance = $TARGET_COUNTRY$
+		OR = {
+			AND = {
+				is_power_bloc_leader = yes
+				is_in_same_power_bloc = $TARGET_COUNTRY$
+			}
+			can_reach_target_country_with_war_participants = {
+				TARGET_COUNTRY = $TARGET_COUNTRY$
+				MIN_REACH = ai_military_reach_protect
+				MIN_SHIPPABLE_STRENGTH = ai_military_reach_protect_min_shippable_strength
+			}
+		}
+	}
+}
+
+# Can $TARGET_COUNTRY$ get an army into the scope country well enough to protect it
+REPLACE:can_be_reached_by_target_country_to_protect = {
+	$TARGET_COUNTRY$ = { save_temporary_scope_as = military_reach_target }
+	custom_tooltip = {
+		text = can_be_reached_to_protect_tt
+		has_diplomatic_relevance = $TARGET_COUNTRY$
+		$TARGET_COUNTRY$ = {
+			OR = {
+				AND = {
+					is_power_bloc_leader = yes
+					is_in_same_power_bloc = prev
+				}
+				can_reach_target_country_with_war_participants = {
+					TARGET_COUNTRY = prev
+					MIN_REACH = ai_military_reach_protect
+					MIN_SHIPPABLE_STRENGTH = ai_military_reach_protect_min_shippable_strength
+				}
+			}
+		}
+	}
+}
+
+REPLACE:is_oppressor_of_schleswig_holstein = {
+	OR = {
+		any_scope_state = {
+			owner = prev
+			state_region = s:STATE_SCHLESWIG_HOLSTEIN
+		}
+		any_subject_or_below = {
+			any_scope_state = {
+				owner = prev
+				state_region = s:STATE_SCHLESWIG_HOLSTEIN
+			}
+		}
+	}
+	OR = {
+		top_overlord ?= {
+			NOR = {
+				country_has_primary_culture = cu:north_german
+				country_has_primary_culture = cu:south_german
+			}
+		}
+		NOR = {
+			country_has_primary_culture = cu:north_german
+			country_has_primary_culture = cu:south_german
+		}
+	}
+}

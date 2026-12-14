@@ -1,0 +1,5 @@
+mosquito_proposal_rejected_message = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/influence_bad.dds"
+	notification_type = toast
+}

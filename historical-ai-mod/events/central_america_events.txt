@@ -627,3 +627,73 @@ central_america.3 = {
 	}
 }
 
+# Nicaragua asks for the Mosquito Kingdom to be transferred as a subject
+central_america.4 = {
+	type = country_event
+	placement = scope:mosquito_overlord_capital
+	title = central_america.4.t
+	desc = central_america.4.d
+	flavor = central_america.4.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	trigger = {
+		# Triggered by transfer_mosquito_kingdom_decision
+	}
+
+	immediate = {
+		c:MKT ?= {
+			save_scope_as = mosquito_country
+			top_overlord = {
+				save_scope_as = mosquito_overlord
+				capital = {
+					save_scope_as = mosquito_overlord_capital
+				}
+			}
+		}
+		c:NIC ?= {
+			save_scope_as = nicaraguan_country
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = {
+			exists = scope:mosquito_overlord
+		}
+	}
+
+	option = {
+		name = central_america.4.a
+		default_option = yes
+		scope:nicaraguan_country = {
+			custom_tooltip = {
+				text = mosquito_kingdom_transferred_to_nicaragua_tt
+			}
+			transfer_subject = scope:mosquito_country
+		}
+	}
+
+	option = {
+		name = central_america.4.b
+		trigger = {
+			is_player = yes
+		}
+		scope:nicaraguan_country = {
+			create_diplomatic_catalyst = {
+				type = catalyst_event_negative
+				target = ROOT
+			}
+			post_notification = mosquito_proposal_rejected_message
+		}
+		change_infamy = 5
+	}
+}
+

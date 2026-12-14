@@ -34,3 +34,19 @@ patagonia_desc:0 "Begins the assimilation of the remaining Patagonian state."
 
 arucania_not_conquered_tt:0 "Arucania hasn't been conquered"
 patagonia_not_conquered_tt:0 "Patagonia hasn't been conquered"
+
+# Mosquito Kingdom transfer
+transfer_mosquito_kingdom_decision: "Transfer the Mosquito Kingdom"
+transfer_mosquito_kingdom_decision_desc: "The Mosquito Kingdom lies along Nicaragua's Caribbean coast, where its people and trade are closely tied to our future. With the consent of its protector, we can bring it into our sphere as a subject and strengthen our position in Central America."
+mosquito_kingdom_overlord_not_at_war_with_root_tt: "The [concept_overlord] of $MKT$ is not at war with [ROOT.GetCountry.GetName]"
+mosquito_kingdom_transfer_proposal_sent_tt: "Our proposal to transfer the Mosquito Kingdom as a subject will be sent to its [concept_overlord]"
+mosquito_kingdom_transferred_to_nicaragua_tt: "[SCOPE.sCountry('mosquito_country').GetName] is transferred to [SCOPE.sCountry('nicaraguan_country').GetName] as a subject"
+
+central_america.4.t: "The Mosquito Kingdom Proposal"
+central_america.4.d: "[SCOPE.sCountry('nicaraguan_country').GetAdjectiveNoFormatting] representatives have asked that [SCOPE.sCountry('mosquito_country').GetName] be transferred to [SCOPE.sCountry('nicaraguan_country').GetName] as a subject."
+central_america.4.f: "The [SCOPE.sCountry('nicaraguan_country').GetAdjectiveNoFormatting] delegation presents its proposal to the [ROOT.GetCountry.GetAdjectiveNoFormatting] government:\n\n\"The Mosquito Kingdom and Nicaragua share a coast, a history of exchange, and an increasingly intertwined future. We ask that your protection give way to a closer relationship with Nicaragua, while the Kingdom retains its own government and standing as a subject.\""
+central_america.4.a: "Nicaragua may assume responsibility for the Kingdom."
+central_america.4.b: "The Mosquito Kingdom will remain under our protection."
+mosquito_kingdom_transferred_to_nicaragua: "We transfer [SCOPE.sCountry('mosquito_country').GetNameNoFormatting] to [SCOPE.sCountry('nicaraguan_country').GetName] as a subject"
+notification_mosquito_proposal_rejected_message_name: "Nicaraguan proposal rejected"
+notification_mosquito_proposal_rejected_message_desc: "[SCOPE.sCountry('mosquito_overlord').GetNameNoFlag] has rejected [SCOPE.sCountry('nicaraguan_country').GetAdjective] representatives' proposal to transfer [SCOPE.sCountry('mosquito_country').GetName] to Nicaragua as a subject."

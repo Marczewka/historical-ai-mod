@@ -740,6 +740,24 @@ REPLACE:has_je_befriend_reason = {
 		}
 
 		AND = {
+			NOT = { has_variable = mosquito_kingdom_decision_var }
+			c:NIC ?= this
+			is_subject = no
+			exists = c:MKT
+			c:MKT ?= {
+				is_subject = yes
+				is_player = no
+				NOT = { is_subject_of = ROOT }
+			}
+			$TARGET$ = {
+				OR = {
+					c:MKT.top_overlord ?= this
+					c:MKT ?= this
+				}
+			}
+		}
+
+		AND = {
 			has_journal_entry = je_texas_tex
 			$TARGET$ = { has_journal_entry = je_texas_usa }
 		}
@@ -886,6 +904,21 @@ REPLACE:has_je_protect_reason = {
 				OR = {
 					c:ION ?= this
 				}
+			}
+		}
+
+		AND = {
+			NOT = { has_variable = mosquito_kingdom_decision_var }
+			c:NIC ?= this
+			is_subject = no
+			exists = c:MKT
+			c:MKT = {
+				is_subject = yes
+				is_player = no
+				NOT = { is_subject_of = ROOT }
+			}
+			$TARGET$ = {
+				c:MKT ?= this
 			}
 		}
 
