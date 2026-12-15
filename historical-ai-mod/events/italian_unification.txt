@@ -114,9 +114,13 @@ italian_unification.2 = {
 				is_subject_of = ROOT
 				is_in_customs_union_with = root
 			}
-			country_rank < root.country_rank
+			OR = {
+				this.gdp < root.gdp
+				root = { is_player = yes }
+			}
 			relations:root >= relations_threshold:amicable
 			is_player = no
+			NOT = { is_unification_candidate = ITA }
 			custom_tooltip = {
 				text = risorgimento_unifying_stance_tt
 				has_variable = risorgimento_unifying_stance
@@ -145,9 +149,13 @@ italian_unification.2 = {
 					is_subject_of = ROOT
 					is_in_customs_union_with = root
 				}
-				country_rank < root.country_rank
+				OR = {
+					this.gdp < root.gdp
+					root = { is_player = yes }
+				}
 				relations:root >= relations_threshold:amicable
 				is_player = no
+				NOT = { is_unification_candidate = ITA }
 				custom_tooltip = {
 					text = risorgimento_unifying_stance_tt
 					has_variable = risorgimento_unifying_stance

@@ -311,14 +311,23 @@ je_risorgimento_italian_unification_button = {
 				country_has_primary_culture = cu:north_italian
 				country_has_primary_culture = cu:south_italian
 			}
+			NOR = {
+				c:AUS ?= this
+				c:KUK ?= this
+				c:HRE ?= this
+			}
 			OR = {
 				is_subject = no
 				is_subject_of = ROOT
 				is_in_customs_union_with = root
 			}
-			country_rank < root.country_rank
+			OR = {
+				this.gdp < root.gdp
+				root = { is_player = yes }
+			}
 			relations:root >= relations_threshold:amicable
 			is_player = no
+			NOT = { is_unification_candidate = ITA }
 			custom_tooltip = {
 				text = italian_minor_dont_annex_tt
 				NOT = { has_variable = italian_minor_dont_annex }
